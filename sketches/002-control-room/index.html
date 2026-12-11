@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDialer · Design B · Control Room</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0D1117;--surface:#161C24;--raised:#1E2630;--ink:#E7EDF2;--muted:#8B9AA7;--line:#263040;--teal:#4FD1C5;--teal-dim:rgba(79,209,197,.14);--red:#FF6B5E;--red-dim:rgba(255,107,94,.14);--amber:#FFB300;--green:#3DDC84;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#05070A;color:var(--ink);-webkit-font-smoothing:antialiased;padding:28px}
+  h1{font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .lead{color:var(--muted);margin-top:6px;max-width:720px;line-height:1.5}
+  .screens{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;align-items:flex-start}
+  .cap{font-size:13px;color:var(--muted);margin:0 0 10px 6px}
+  .phone{width:390px;height:800px;background:var(--bg);border-radius:44px;border:10px solid #101820;overflow:hidden;position:relative;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+  .status{display:flex;justify-content:space-between;padding:14px 24px 4px;font-size:12px;font-weight:600;font-family:var(--mono);color:var(--muted)}
+  .scroll{position:absolute;inset:38px 0 0;overflow:auto;scrollbar-width:none;padding:0 14px 28px}
+  .scroll::-webkit-scrollbar{display:none}
+  .appbar{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 10px}
+  .appbar b{font-size:20px;font-weight:700}
+  .appbar span{font-family:var(--mono);font-size:12px;color:var(--teal)}
+  .tabs{display:flex;gap:2px;background:var(--surface);border-radius:12px;padding:3px;margin-bottom:12px}
+  .tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;padding:8px 0;border-radius:9px;cursor:pointer}
+  .tabs button.on{background:var(--raised);color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px}
+  .stat b{display:block;font-family:var(--mono);font-size:20px;font-weight:600;color:var(--teal);letter-spacing:-.02em}
+  .stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .sec{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:14px 4px 6px;font-weight:650}
+  .list{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);min-height:52px}
+  .row:first-child{border-top:0}
+  .row .tx{flex:1;min-width:0}
+  .row .tx b{font-size:14px;font-weight:600;display:block}
+  .row .tx span{font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .sw{width:40px;height:22px;border-radius:11px;background:#2C3846;position:relative;cursor:pointer;transition:background .2s;flex:0 0 auto;border:0}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#8B9AA7;transition:all .2s}
+  .sw.on{background:var(--teal)}
+  .sw.on::after{left:21px;background:#0D1117}
+  .seg{display:flex;gap:6px;margin-top:8px}
+  .seg button{flex:1;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;padding:8px 0;border-radius:10px;cursor:pointer;transition:all .15s}
+  .seg button.on{background:var(--teal-dim);border-color:var(--teal);color:var(--teal)}
+  .bar{height:6px;border-radius:3px;background:#222B36;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--teal),#7EE8DE)}
+  .meter{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:5px}
+  .field{display:flex;gap:8px;margin-top:8px}
+  .field input{flex:1;background:#0A0E13;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink);outline:0;font-family:var(--mono)}
+  .field input:focus{border-color:var(--teal)}
+  .field button{border:0;background:var(--raised);color:var(--ink);font:inherit;font-size:13px;font-weight:650;padding:0 14px;border-radius:10px;cursor:pointer}
+  .verdict{margin-top:8px;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;display:none;font-family:var(--mono)}
+  .verdict.bad{display:block;background:var(--red-dim);color:var(--red)}
+  .verdict.ok{display:block;background:rgba(61,220,132,.14);color:var(--green)}
+  .tabbar{position:absolute;left:0;right:0;bottom:0;background:var(--surface);display:flex;padding:8px 6px 20px;border-top:1px solid var(--line)}
+  .tabbar div{flex:1;text-align:center;font-size:11px;color:var(--muted);font-family:var(--mono)}
+  .tabbar div i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}
+  .tabbar div.on{color:var(--teal)}
+  /* incoming */
+  .inc{background:#12060A}
+  .inc .scroll{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:46px}
+  .stamp{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.22em;color:#0D1117;background:var(--red);padding:5px 12px 5px 14px;border-radius:6px}
+  .inc .num{font-family:var(--mono);font-size:38px;font-weight:600;letter-spacing:-.02em;margin-top:20px}
+  .inc .ver{font-size:13.5px;color:var(--muted);margin-top:6px;font-family:var(--mono)}
+  .score{width:320px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:24px;text-align:left}
+  .score .k{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:5px 0}
+  .score .k b{color:var(--ink);font-family:var(--mono);font-weight:600}
+  .score .k+ .k{border-top:1px solid var(--line)}
+  .inc .acts{position:absolute;left:0;right:0;bottom:0;padding:0 16px 28px}
+  .inc .rowb{display:flex;gap:10px}
+  .decline,.answer{flex:1;border:0;border-radius:16px;padding:16px 0;font:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer}
+  .decline{background:var(--red)}
+  .answer{background:#2E9B6B}
+  .inc .hint{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px}
+  /* recents */
+  .call{display:flex;gap:10px;padding:11px 14px;border-top:1px solid var(--line);align-items:center}
+  .call:first-child{border-top:0}
+  .call .who{flex:1;min-width:0}
+  .call .who b{font-family:var(--mono);font-size:14.5px;font-weight:600;display:block}
+  .call .who span{font-size:12px;color:var(--muted)}
+  .tag{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px}
+  .tag.red{background:var(--red-dim);color:var(--red)}
+  .tag.amber{background:rgba(255,179,0,.14);color:var(--amber)}
+  .tag.green{background:rgba(61,220,132,.14);color:var(--green)}
+  .call i{font-style:normal;color:var(--teal);font-size:18px}
+</style>
+</head>
+<body>
+<h1>B · Control Room</h1>
+<p class="lead">Dark and dense, built for someone who wants the facts at a glance. Numbers in a monospaced face, a stats strip up top, and the spam verdict laid out like a lab result. Nothing is decorated.</p>
+
+<div class="screens">
+
+  <!-- Screen 1: Block rules -->
+  <div class="screen">
+    <p class="cap">Settings › Block rules</p>
+    <div class="phone">
+      <div class="status"><span>09:41</span><span>▲ 5G ▶ ▮</span></div>
+      <div class="scroll">
+        <div class="appbar"><b>Settings</b><span>v1.6.0</span></div>
+        <div class="tabs"><button>Settings</button><button class="on">Block rules</button><button>Permissions</button></div>
+        <div class="stats">
+          <div class="stat"><b>1,204</b><span>blocked</span></div>
+          <div class="stat"><b>312,480</b><span>listed</span></div>
+          <div class="stat"><b>4</b><span>rules</span></div>
+        </div>
+        <div class="sec">Known-spam list</div>
+        <div class="list">
+          <div class="row"><div class="tx"><b>FCC complaints</b><span>312,480 nos · updated 2026-12-08</span></div><button class="sw on"></button></div>
+          <div class="row" style="display:block">
+            <b style="font-size:14px">When a number matches</b>
+            <div class="seg"><button class="on">Label only</button><button>Hang up</button><button>Decline</button></div>
+            <div class="bar"><i></i></div>
+            <div class="meter"><span>coverage 72% of your blocked calls</span><span>0 B sent</span></div>
+          </div>
+          <div class="row"><div class="tx"><b>Import list…</b><span>CSV · one number per line</span></div><span style="color:var(--teal);font-family:var(--mono)">›</span></div>
+        </div>
+        <div class="sec">Your rules</div>
+        <div class="list">
+          <div class="row"><div class="tx"><b>313*</b><span>HANG_UP</span></div><button class="sw on"></button></div>
+          <div class="row"><div class="tx"><b>800*</b><span>HANG_UP</span></div><button class="sw on"></button></div>
+          <div class="row"><div class="tx"><b>private</b><span>HANG_UP</span></div><button class="sw"></button></div>
+          <div class="row"><div class="tx"><b>+1 616 555 0102</b><span>ALLOW</span></div><button class="sw on"></button></div>
+        </div>
+        <div class="sec">Test a number</div>
+        <div class="list" style="padding:12px 14px">
+          <div class="field"><input id="q" placeholder="3135550198"><button onclick="test()">RUN</button></div>
+          <div class="verdict" id="v"></div>
+        </div>
+        <div style="height:70px"></div>
+      </div>
+      <div class="tabbar"><div>◉<span>CONTACTS</span></div><div>⌗<span>KEYPAD</span></div><div class="on">▣<span>SETTINGS</span></div></div>
+    </div>
+  </div>
+
+  <!-- Screen 2: Incoming call -->
+  <div class="screen">
+    <p class="cap">Incoming call · match found</p>
+    <div class="phone inc">
+      <div class="status"><span>09:41</span><span>▲ 5G ▶ ▮</span></div>
+      <div class="scroll">
+        <div class="stamp">SPAM · LISTED</div>
+        <div class="num">(313) 555-0198</div>
+        <div class="ver">incoming · SIM 1 · 09:41:07</div>
+        <div class="score">
+          <div class="k"><span>Known-spam list</span><b style="color:var(--red)">41 reports</b></div>
+          <div class="k"><span>Type</span><b>robocall</b></div>
+          <div class="k"><span>Your rule</span><b>313* → HANG_UP</b></div>
+          <div class="k"><span>STIR/SHAKEN</span><b style="color:var(--amber)">not verified</b></div>
+          <div class="k"><span>Will be</span><b style="color:var(--red)">hung up</b></div>
+        </div>
+      </div>
+      <div class="inc acts"><div class="hint">list action: label only — the call is ringing</div><div class="rowb"><button class="decline">Decline</button><button class="answer">Answer</button></div></div>
+    </div>
+  </div>
+
+  <!-- Screen 3: Recents -->
+  <div class="screen">
+    <p class="cap">Recents</p>
+    <div class="phone">
+      <div class="status"><span>09:41</span><span>▲ 5G ▶ ▮</span></div>
+      <div class="scroll">
+        <div class="appbar"><b>Recents</b><span>7 days</span></div>
+        <div class="tabs"><button class="on">All</button><button>Blocked</button><button>Missed</button><button>Contacts</button></div>
+        <div class="list">
+          <div class="call"><div class="who"><b>(313) 555-0198</b><span>today 12:02 · 0:00</span></div><span class="tag red">LIST</span><i>↺</i></div>
+          <div class="call"><div class="who"><b>(800) 447-2210</b><span>yesterday · 0:00</span></div><span class="tag red">RULE</span><i>↺</i></div>
+          <div class="call"><div class="who"><b>(616) 555-0177</b><span>yesterday · 0:21</span></div><span class="tag amber">LISTED</span><i>↺</i></div>
+          <div class="call"><div class="who"><b>Dr. Patel's Office</b><span>yesterday · missed</span></div><span class="tag amber">MISSED</span><i>↺</i></div>
+          <div class="call"><div class="who"><b>Alice Favorite</b><span>yesterday · 4:12</span></div><span class="tag green">VERIFIED</span><i>↺</i></div>
+          <div class="call"><div class="who"><b>(616) 555-0144</b><span>monday · 1:03</span></div><i>↺</i></div>
+        </div>
+        <div style="height:70px"></div>
+      </div>
+      <div class="tabbar"><div class="on">◉<span>CONTACTS</span></div><div>⌗<span>KEYPAD</span></div><div>▣<span>SETTINGS</span></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>s.classList.toggle('on'));
+  document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');}));
+  function test(){
+    const v=document.getElementById('v'),q=document.getElementById('q').value;
+    v.className='verdict';
+    if(q.startsWith('313')){v.classList.add('bad');v.textContent='→ LISTED (41 reports) · rule 313* · result: HANG_UP';}
+    else{v.classList.add('ok');v.textContent='→ not listed · no rule · result: RING';}
+  }
+</script>
+</body>
+</html>

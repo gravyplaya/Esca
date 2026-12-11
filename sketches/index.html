@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDialer · three UI directions</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;padding:24px 8px 40px;color:var(--foreground);background:transparent}
+  h1{font-size:24px;font-weight:650;letter-spacing:-.01em}
+  .sub{color:var(--muted-foreground);margin-top:6px;max-width:760px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+  .card{display:block;border:1px solid var(--border);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;background:var(--card);transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .card img{display:block;width:100%;height:auto;border-bottom:1px solid var(--border)}
+  .card .tx{padding:14px 16px 16px}
+  .card b{font-size:17px;font-weight:650}
+  .card p{font-size:14px;color:var(--muted-foreground);margin-top:4px}
+  .pick{margin-top:28px;border:1px solid var(--border);border-radius:18px;padding:16px 18px;background:var(--card)}
+  .pick h2{font-size:17px;font-weight:650}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .row button{border:1px solid var(--border);background:transparent;color:var(--foreground);font:inherit;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
+  .row button:hover{border-color:var(--accent);color:var(--accent)}
+  .note{font-size:13px;color:var(--muted-foreground);margin-top:10px}
+  table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted-foreground);font-weight:600;font-size:13px}
+</style>
+</head>
+<body>
+<h1>PDialer: three directions for the spam-database screens</h1>
+<p class="sub">Each direction shows the same three screens: the protection settings with the known-spam list, an incoming call that matches the list, and Recents with the verdict on each call. Open one and try the switches, the "when a number matches" choice and the number tester.</p>
+
+<div class="cards">
+  <a class="card" href="001-calm-shield/index.html"><img src="shot-001.png" alt="Calm Shield"><div class="tx"><b>A · Calm Shield</b><p>Light and reassuring. A big card says how protected you are.</p></div></a>
+  <a class="card" href="002-control-room/index.html"><img src="shot-002.png" alt="Control Room"><div class="tx"><b>B · Control Room</b><p>Dark and dense. Facts first, with the verdict laid out line by line.</p></div></a>
+  <a class="card" href="003-zima-flow/index.html"><img src="shot-003.png" alt="Zima Flow"><div class="tx"><b>C · Zima Flow</b><p>Bold Zima-blue look. The incoming call leads with why it is suspicious.</p></div></a>
+</div>
+
+<table>
+  <thead><tr><th>Dimension</th><th>A · Calm Shield</th><th>B · Control Room</th><th>C · Zima Flow</th></tr></thead>
+  <tbody>
+    <tr><td>Theme</td><td>Light</td><td>Dark</td><td>Dark teal</td></tr>
+    <tr><td>Amount on screen</td><td>Least</td><td>Most</td><td>Middle</td></tr>
+    <tr><td>Incoming call leads with</td><td>"Suspected spam" + one short card</td><td>A row-by-row breakdown</td><td>A one-sentence reason</td></tr>
+    <tr><td>Closest to the app today</td><td>Keeps today's layout</td><td>Keeps the Settings tabs</td><td>New tab and switcher</td></tr>
+    <tr><td>Effort to build</td><td>Low</td><td>Low</td><td>Higher</td></tr>
+  </tbody>
+</table>
+
+<div class="pick">
+  <h2>Which direction?</h2>
+  <div class="row">
+    <button data-hermes-send="Build design A (Calm Shield) for PDialer">A · Calm Shield</button>
+    <button data-hermes-send="Build design B (Control Room) for PDialer">B · Control Room</button>
+    <button data-hermes-send="Build design C (Zima Flow) for PDialer">C · Zima Flow</button>
+    <button data-hermes-send="Combine the PDialer designs: I'll tell you which parts I want">Mix of them</button>
+    <button data-hermes-send="Show me another round of PDialer designs">Try another round</button>
+  </div>
+  <p class="note">Picking one here starts the build. These mockups are sketches: the numbers, names and call history are sample data.</p>
+</div>
+
+<script>
+  document.querySelectorAll('[data-hermes-send]').forEach(b=>b.onclick=()=>{
+    if(window.hermes&&window.hermes.send){window.hermes.send(b.getAttribute('data-hermes-send'));b.textContent='Sent ✓';}
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PDialer</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_contacts">Contacts</string>
+    <string name="nav_keypad">Keypad</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- A crash report kept on the phone after the app closes unexpectedly -->
+    <string name="crash_title">PDialer closed unexpectedly last time</string>
+    <string name="crash_copy">Copy report</string>
+
+    <!-- Call history -->
+    <string name="filter_all">All</string>
+    <string name="filter_blocked">Blocked</string>
+    <string name="filter_missed">Missed</string>
+    <string name="filter_contacts">Contacts</string>
+    <string name="recents_empty_filter">No calls in the last 7 days for this filter.</string>
+    <string name="call_incoming">Incoming</string>
+    <string name="call_outgoing">Outgoing</string>
+    <string name="call_missed">Missed</string>
+    <string name="call_blocked">Blocked</string>
+    <string name="call_blocked_hangup">Answered and hung up</string>
+    <string name="call_blocked_reject">Declined</string>
+    <string name="call_blocked_by_rule">Blocked by rule</string>
+    <string name="call_blocked_allowed">Allowed</string>
+    <string name="call_verification_passed">Verified caller ID (STIR/SHAKEN)</string>
+    <string name="call_verification_failed">Failed verification (possibly spoofed)</string>
+    <string name="call_verification_not">Not verified</string>
+    <string name="call_private_number">Private number</string>
+    <string name="recents_empty">No calls in the last 7 days.</string>
+    <string name="action_allow_access">Allow access</string>
+
+    <!-- Call actions -->
+    <string name="action_call_back">Call back</string>
+    <string name="action_block">Block number</string>
+    <string name="action_mark_spam">Mark as spam</string>
+    <string name="action_allow">Always allow</string>
+    <string name="action_unblock">Remove blocking rule</string>
+    <string name="action_copy">Copy number</string>
+    <string name="action_done">Done</string>
+    <string name="msg_blocked">Blocked. Future calls will be %1$s.</string>
+    <string name="msg_unblocked">Blocking rule removed.</string>
+    <string name="msg_allowed">Calls from this number will always ring.</string>
+
+    <!-- Contacts -->
+    <string name="contacts_empty">No contacts yet</string>
+    <string name="contacts_favorites_empty">No favorites yet. Star a contact in the Contacts app and it appears here.</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_recents">Recents</string>
+    <string name="tab_all">All contacts</string>
+    <string name="contacts_need_permission">Allow phone and contact access to see recent calls and call people from here.</string>
+
+    <!-- Keypad -->
+    <string name="keypad_hint">Type or paste a number</string>
+    <string name="keypad_call">Call</string>
+    <string name="keypad_sim_hint">Call with</string>
+    <string name="keypad_backspace">Backspace</string>
+    <string name="keypad_digits">Digits</string>
+    <string name="keypad_paste">Paste</string>
+    <string name="keypad_paste_empty">The clipboard has no phone number.</string>
+
+    <!-- Rules -->
+    <string name="rules_title">Spam protection</string>
+    <string name="rules_master">Spam protection</string>
+    <string name="rules_master_sub">Screen every incoming call with the rules below.</string>
+    <string name="rules_unknown">Block private and unknown numbers</string>
+    <string name="rules_unknown_sub">Callers that hide or do not have a caller number.</string>
+    <string name="rules_unverified">Block unverified callers</string>
+    <string name="rules_unverified_sub">Callers not in your contacts whose number failed or has no STIR/SHAKEN verification. Legitimate businesses with older phone systems may be affected.</string>
+    <string name="rules_allowlist">Allowlist mode</string>
+    <string name="rules_allowlist_sub">Only your contacts, allow rules and allowed numbers ring. Everything else is blocked.</string>
+    <string name="rules_action_title">When a call is blocked</string>
+    <string name="rules_action_hangup">Answer and hang up (no voicemail)</string>
+    <string name="rules_action_hangup_sub">The line is picked up and dropped, so the caller cannot leave a voicemail.</string>
+    <string name="rules_action_reject">Decline</string>
+    <string name="rules_action_reject_sub">Behaves like tapping Decline. The carrier may still send the call to voicemail.</string>
+    <string name="rules_block_header">Block rules</string>
+    <string name="rules_allow_header">Allow rules</string>
+    <string name="rules_add">Add rule</string>
+    <string name="rules_empty_block">No block rules. Add an area code, a number or a pattern.</string>
+    <string name="rules_empty_allow">No allow rules.</string>
+    <string name="rules_pattern_hint">Pattern</string>
+    <string name="rules_pattern_help">Area code (616) · full number · wildcards: * any digits, ? one digit · *1234 matches the end</string>
+    <string name="rules_label_hint">Label (optional)</string>
+    <string name="rules_add_block">Add block rule</string>
+    <string name="rules_add_allow">Add allow rule</string>
+    <string name="rules_delete">Delete rule</string>
+    <string name="rules_added">Rule added: %1$s</string>
+    <string name="rules_test_title">Test a number</string>
+    <string name="rules_test_hint">Number to test</string>
+    <string name="rules_test_button">Test</string>
+    <string name="rules_test_result_allow">%1$s will ring.</string>
+    <string name="rules_test_result_block">%1$s will be %2$s. %3$s</string>
+    <string name="rules_test_invalid">Enter a number with at least one digit.</string>
+    <string name="rules_test_note">Treated as a caller not in your contacts.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_apps_title">Default apps</string>
+    <string name="setup_title">Setup</string>
+    <string name="setup_dialer">Default phone app</string>
+    <string name="setup_dialer_sub">Required to answer and drop spam calls and to show the in-call screen.</string>
+    <string name="setup_screener">Caller ID and spam app</string>
+    <string name="setup_screener_sub">Required to screen calls before they ring and read the STIR/SHAKEN verdict.</string>
+    <string name="setup_granted">Granted</string>
+    <string name="setup_not_granted">Not set</string>
+    <string name="setup_set">Set</string>
+    <string name="setup_refused_help">If Android refuses and says the app needs special permissions: open Android Settings, Apps, PDialer, tap the three-dot menu and choose Allow restricted settings. Then come back and try again.</string>
+    <string name="perm_title">Permissions</string>
+
+    <!-- Settings page tabs -->
+    <string name="tab_settings">Settings</string>
+    <string name="tab_block_rules">Block rules</string>
+    <string name="tab_permissions">Permissions</string>
+    <string name="perm_phone">Phone and contacts</string>
+    <string name="perm_phone_sub">Call history, contacts and phone state.</string>
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_notifications_sub">Incoming call alerts and blocked-call notices.</string>
+    <string name="perm_granted">Allowed</string>
+    <string name="perm_missing">Missing</string>
+    <string name="perm_fix">Fix</string>
+    <string name="fullscreen_title">Full-screen incoming calls</string>
+    <string name="fullscreen_sub">Show the incoming call screen when the phone is locked.</string>
+    <string name="fullscreen_on">On</string>
+    <string name="fullscreen_off">Off</string>
+    <string name="settings_calls_title">Calls</string>
+    <string name="settings_toggle">Turn on or off</string>
+    <string name="popup_title">Incoming calls as popups</string>
+    <string name="popup_sub">Show a banner at the top of the screen with Answer and Decline instead of taking over the whole screen. The phone still rings.</string>
+    <string name="recordings_title">Call recordings</string>
+    <string name="recordings_empty">No recordings yet. During a call, tap Record.</string>
+    <string name="recordings_row">%1$s · %2$s · %3$s</string>
+    <string name="recordings_unknown_caller">Unknown number</string>
+    <string name="recordings_play">Play</string>
+    <string name="recordings_stop">Stop</string>
+    <string name="recordings_delete">Delete</string>
+    <string name="recordings_delete_title">Delete recording?</string>
+    <string name="recordings_delete_text">The recording of %1$s will be removed from this phone.</string>
+    <string name="recordings_cannot_play">This recording could not be played.</string>
+    <string name="record_source_both">both sides</string>
+    <string name="record_source_speaker">your voice and the speaker</string>
+    <string name="record_source_microphone">your voice only</string>
+    <string name="record_saved">Recording saved</string>
+    <string name="record_empty">Nothing was recorded</string>
+    <string name="record_failed">Could not start recording</string>
+    <string name="record_need_mic">Recording needs the microphone permission</string>
+    <string name="record_consent_title">Record this call?</string>
+    <string name="record_consent_text">Tell the other person that you are recording. In many places, recording a call without everyone\'s agreement is against the law.\n\nRecordings are saved on this phone only, under Recordings / PDialer in the Files app.</string>
+    <string name="record_consent_ok">Start recording</string>
+    <string name="about_title">About</string>
+    <string name="about_text"><![CDATA[<b>Offline by design.</b> PDialer has no Internet permission. Rules run on the phone and call data never leaves it.<br/><br/><b>STIR/SHAKEN</b> is the carrier standard for proving a caller number is genuine. Your carrier attaches a verdict to each call (Verified, Not verified, or Failed) and PDialer shows it and lets your rules act on it. PDialer does not perform the verification itself.<br/><br/><b>Answer and hang up</b> connects the call for a fraction of a second and drops it, so carrier voicemail never picks up.]]></string>
+    <string name="about_version">Version %1$s</string>
+
+    <!-- In-call screen -->
+    <string name="incall_via_sim">SIM · %1$s</string>
+    <string name="incall_incoming">Incoming call</string>
+    <string name="incall_calling">Calling</string>
+    <string name="incall_on_hold">On hold</string>
+    <string name="incall_ended">Call ended</string>
+    <string name="incall_answer">Answer</string>
+    <string name="incall_decline">Decline</string>
+    <string name="incall_hangup">Hang up</string>
+    <string name="incall_mute">Mute</string>
+    <string name="incall_speaker">Speaker</string>
+    <string name="incall_keypad">Keypad</string>
+    <string name="incall_hide_keypad">Hide keypad</string>
+    <string name="incall_blocked">Blocked: %1$s</string>
+    <string name="incall_unknown">Unknown number</string>
+
+    <!-- Notifications -->
+    <string name="channel_incoming">Incoming calls</string>
+    <string name="channel_ongoing">Ongoing calls</string>
+    <string name="channel_blocked">Blocked calls</string>
+    <string name="notif_blocked_title">Blocked a call</string>
+    <string name="notif_ongoing">Ongoing call</string>
+
+    <!-- More than one call at a time -->
+    <string name="incall_conference">Conference call</string>
+    <string name="incall_swap">Swap</string>
+    <string name="incall_merge">Merge</string>
+    <string name="incall_record">Record</string>
+    <string name="incall_stop_recording">Stop</string>
+    <string name="incall_recording">Recording %1$s · %2$s</string>
+    <string name="notif_ongoing_recording">Recording · Ongoing call</string>
+    <string name="incall_merging">Joining the calls…</string>
+    <string name="incall_merge_failed">The network did not join the calls. Merging into a three-way call depends on your carrier.</string>
+    <string name="call_bar_ongoing">On call with %1$s</string>
+    <string name="call_bar_return">Return to call</string>
+    <string name="incall_add_call">Add call</string>
+    <string name="incall_hold">Hold</string>
+    <string name="incall_resume">Resume</string>
+    <string name="incall_waiting">Call waiting</string>
+    <string name="incall_active">Active</string>
+    <string name="incalls_switch">Show</string>
+    <string name="incalls_end">End</string>
+
+    <!-- Dual SIM -->
+    <string name="sim_title">SIM for calls</string>
+    <string name="sim_pick_default">Place calls using</string>
+    <string name="sim_always">Use this SIM every time</string>
+    <string name="sim_single">Only one SIM</string>
+    <string name="sim_setting_title">SIM for calls</string>
+    <string name="sim_setting_sub">Choose which SIM places outgoing calls when two are inserted.</string>
+    <string name="sim_change">Change</string>
+</resources>

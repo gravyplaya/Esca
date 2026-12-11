@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="zima">#1A5F7A</color>
+    <color name="ic_launcher_background">#1A5F7A</color>
+
+    <!-- Zima Flow: deep teal backgrounds -->
+    <color name="z_bg">#06181F</color>
+    <color name="z_bg_top">#1A5F7A</color>
+    <color name="z_bg_mid">#0C3442</color>
+    <color name="z_surface">#0B222B</color>
+    <color name="z_surface_high">#17333E</color>
+
+    <!-- Zima Flow: glass panels and ink -->
+    <color name="z_glass">#14FFFFFF</color>
+    <color name="z_glass_strong">#24FFFFFF</color>
+    <color name="z_border">#26FFFFFF</color>
+    <color name="z_ink">#EAF7FB</color>
+    <color name="z_muted">#8FB3C0</color>
+    <color name="z_outline">#5C8FB3C0</color>
+
+    <!-- Zima Flow: the one accent -->
+    <color name="z_cyan">#37D3F0</color>
+    <color name="z_on_cyan">#06181F</color>
+    <color name="z_cyan_container">#2E37D3F0</color>
+
+    <!-- Status colours, brightened for dark backgrounds -->
+    <color name="blocked_red">#FF7A8A</color>
+    <color name="spam_amber">#FFC24B</color>
+    <color name="verified_green">#3EE08F</color>
+    <color name="answer_green">#3EE08F</color>
+    <color name="on_answer">#06281A</color>
+    <color name="decline_red">#FF5D73</color>
+    <color name="record_red">#FF9AA8</color>
+    <color name="in_call_bg">#06181F</color>
+</resources>

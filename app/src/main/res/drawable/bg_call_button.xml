@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The keypad's call button: a cyan disc with a dark handset. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/z_cyan" />
+            <size android:width="72dp" android:height="72dp" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_call_dark" android:width="30dp" android:height="30dp" android:gravity="center" />
+</layer-list>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A translucent panel with a hairline edge. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/z_glass" />
+    <stroke android:width="1dp" android:color="@color/z_border" />
+    <corners android:radius="28dp" />
+</shape>

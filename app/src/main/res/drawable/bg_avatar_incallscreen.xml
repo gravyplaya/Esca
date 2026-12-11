@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The caller's initial on the in-call screen: a large glass tile. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/z_glass_strong" />
+    <stroke android:width="1dp" android:color="#3DFFFFFF" />
+    <corners android:radius="32dp" />
+</shape>
