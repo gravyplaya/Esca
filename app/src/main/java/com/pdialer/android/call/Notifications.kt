@@ -69,7 +69,7 @@ object Notifications {
 
     private fun openInCall(context: Context): PendingIntent = PendingIntent.getActivity(
         context, 10,
-        Intent(context, InCallActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        Intent(context, InCallActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
         piFlags(),
     )
 

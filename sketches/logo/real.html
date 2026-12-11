@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esca — real anglerfish candidates</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #0b0f14;
+    color: #dbe4ea;
+    line-height: 1.55;
+    padding: 40px 32px 64px;
+  }
+  h1 { font-size: 22px; font-weight: 600; color: #fff; }
+  p.sub { color: #7b8b96; font-size: 14px; margin-top: 4px; max-width: 68ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 28px; max-width: 1040px; }
+  .card { background: #11181f; border: 1px solid #1e2a34; border-radius: 14px; padding: 20px; }
+  .card h2 { font-size: 15px; color: #fff; }
+  .card h2 .rec { color: #4FB3D9; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-left: 8px; }
+  .stance { color: #7b8b96; font-size: 13px; margin: 4px 0 14px; }
+  .hero { border-radius: 10px; overflow: hidden; background: #000; }
+  .hero img { display: block; width: 100%; height: auto; }
+  .row { display: flex; gap: 14px; margin-top: 14px; align-items: center; }
+  .appicon {
+    width: 96px; height: 96px; border-radius: 22%; overflow: hidden; flex-shrink: 0;
+    position: relative; box-shadow: 0 4px 18px rgba(0,0,0,.5);
+  }
+  .appicon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .appicon .brand {
+    position: absolute; left: 8px; bottom: 6px; font-size: 13px; font-weight: 700;
+    color: #fff; letter-spacing: .02em; text-shadow: 0 1px 6px rgba(0,0,0,.9);
+  }
+  .circle { width: 48px; height: 48px; border-radius: 50%; }
+  .mono-icon { width: 48px; height: 48px; border-radius: 50%; background:#fff; overflow: hidden; flex-shrink: 0; position: relative; }
+  .mono-icon img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .notes { margin-top: 14px; font-size: 13px; color: #93a5b1; }
+  .notes b { color: #c7d4dc; }
+  .pick {
+    margin-top: 14px; width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #1A5F7A;
+    background: transparent; color: #7fc4dd; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .pick:hover { background: #1A5F7A; color: #fff; }
+  header { max-width: 1040px; }
+  .grid, footer { margin-left: auto; margin-right: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Esca — real anglerfish, four candidates</h1>
+  <p class="sub">Generated renders of a black seadevil in side profile — the famous Melanocetus pose: globular head, needle fangs, lure arcing forward from the forehead with a glowing esca dangling in front of open jaws. Each is shown as the raw render, then mocked up as an Android app icon (rounded square with wordmark) and a small circular variant.</p>
+</header>
+
+<div class="grid">
+
+  <div class="card">
+    <h2>#1 — moody and tall<span class="rec">candidate</span></h2>
+    <div class="stance">Deep discoid body, dramatic fins, strong whisker artifacts.</div>
+    <div class="hero"><img src="gen/angler-seadevil-1.png" alt="seadevil 1"></div>
+    <div class="row">
+      <div class="appicon"><img src="gen/angler-seadevil-1.png" style="object-position: 42% 26%;"><span class="brand">esca</span></div>
+      <div class="circle appicon"><img src="gen/angler-seadevil-1.png" style="object-position: 42% 26%;"></div>
+      <div class="mono-icon"><img src="gen/silhouette-1.png" style="object-position: 42% 26%;"></div>
+    </div>
+    <div class="notes"><b>Verdict:</b> the sail-like dorsal fin and oversized eye drift toward pomfret territory; body too tall. Third in line.</div>
+    <button class="pick" data-hermes-send="I pick real anglerfish candidate #1 for the Esca logo. Produce the final icon set from it.">Pick this one</button>
+  </div>
+
+  <div class="card">
+    <h2>#2 — the icon pose<span class="rec">recommended</span></h2>
+    <div class="stance">Clean profile, S-curved illicium, esca glowing dead ahead of the jaws.</div>
+    <div class="hero"><img src="gen/angler-seadevil-2.png" alt="seadevil 2"></div>
+    <div class="row">
+      <div class="appicon"><img src="gen/angler-seadevil-2.png" style="object-position: 42% 26%;"><span class="brand">esca</span></div>
+      <div class="circle appicon"><img src="gen/angler-seadevil-2.png" style="object-position: 42% 26%;"></div>
+      <div class="mono-icon"><img src="gen/silhouette-1.png" style="object-position: 42% 26%;"></div>
+    </div>
+    <div class="notes"><b>Verdict:</b> the fewest artifacts of the four. The illicium reads beautifully, the fangs are right, and the fish survives a circular crop because head and lure dominate the frame. My pick.</div>
+    <button class="pick" data-hermes-send="I pick real anglerfish candidate #2 for the Esca logo. Produce the final icon set from it.">Pick this one</button>
+  </div>
+
+  <div class="card">
+    <h2>#3 — studio strobe</h2>
+    <div class="stance">Front-lit, disc-like body, biggest eye, glow exaggerated.</div>
+    <div class="hero"><img src="gen/angler-seadevil-3.png" alt="seadevil 3"></div>
+    <div class="row">
+      <div class="appicon"><img src="gen/angler-seadevil-3.png" style="object-position: 42% 26%;"><span class="brand">esca</span></div>
+      <div class="circle appicon"><img src="gen/angler-seadevil-3.png" style="object-position: 42% 26%;"></div>
+      <div class="mono-icon"><img src="gen/silhouette-1.png" style="object-position: 42% 26%;"></div>
+    </div>
+    <div class="notes"><b>Verdict:</b> most readable at a glance thanks to the strong key light, but the discus silhouette is the least anglerfish of the four. Fourth in line.</div>
+    <button class="pick" data-hermes-send="I pick real anglerfish candidate #3 for the Esca logo. Produce the final icon set from it.">Pick this one</button>
+  </div>
+
+  <div class="card">
+    <h2>#4 — the whip</h2>
+    <div class="stance">Long theatrical illicium, fanfish body, stray second filament.</div>
+    <div class="hero"><img src="gen/angler-seadevil-4.png" alt="seadevil 4"></div>
+    <div class="row">
+      <div class="appicon"><img src="gen/angler-seadevil-4.png" style="object-position: 42% 26%;"><span class="brand">esca</span></div>
+      <div class="circle appicon"><img src="gen/angler-seadevil-4.png" style="object-position: 42% 26%;"></div>
+      <div class="mono-icon"><img src="gen/silhouette-1.png" style="object-position: 42% 26%;"></div>
+    </div>
+    <div class="notes"><b>Verdict:</b> the long lure is theatrical and lovely, but there's a phantom filament over the jaw and the body reads as fanfish. Disqualified by artifacts.</div>
+    <button class="pick" data-hermes-send="I pick real anglerfish candidate #4 for the Esca logo. Produce the final icon set from it.">Pick this one</button>
+  </div>
+
+</div>
+</body>
+</html>

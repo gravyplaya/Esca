@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esca — logo concepts</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #0b0f14;
+    color: #dbe4ea;
+    line-height: 1.55;
+    padding: 40px 32px 64px;
+  }
+  h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+  p.sub { color: #7b8b96; font-size: 14px; margin-top: 4px; max-width: 60ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 28px; }
+  .card {
+    background: #11181f;
+    border: 1px solid #1e2a34;
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .card h2 { font-size: 15px; font-weight: 600; color: #fff; }
+  .card .stance { color: #7b8b96; font-size: 13px; margin: 6px 0 18px; }
+  .stage {
+    display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap;
+    background: #0b0f14; border-radius: 10px; padding: 22px;
+  }
+  .icon { border-radius: 22%; overflow: hidden; flex-shrink: 0; }
+  .icon svg { display: block; }
+  .mono { background: transparent; }
+  .lbl { font-size: 11px; color: #54626d; margin-top: 8px; text-align: center; }
+  .cell { display: flex; flex-direction: column; align-items: center; }
+  .pickrow { margin-top: 18px; display: flex; gap: 10px; }
+  .pick {
+    flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid #1A5F7A;
+    background: transparent; color: #7fc4dd; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: background .15s, color .15s;
+  }
+  .pick:hover { background: #1A5F7A; color: #fff; }
+  .notes { margin-top: 16px; font-size: 13px; color: #93a5b1; }
+  .notes b { color: #c7d4dc; font-weight: 600; }
+  header { max-width: 1040px; margin: 0 auto; }
+  .grid, footer { max-width: 1040px; margin-left: auto; margin-right: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Esca — three logo directions</h1>
+  <p class="sub">The anglerfish dangles a glowing lure — the esca — and the prey that touches it is gone in milliseconds. Your dialer answers the spam call, then drops it. Each direction below is shown as an Android app icon (dark, rounded), a monochrome glyph, and a 32&nbsp;px stress test.</p>
+</header>
+
+<div class="grid">
+
+  <!-- ============ VARIANT 1: The Lure ============ -->
+  <div class="card">
+    <h2>1 · The Lure</h2>
+    <div class="stance">Radical reduction — no fish at all, just the esca.</div>
+    <div class="stage">
+      <div class="cell"><div class="icon">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <rect width="128" height="128" rx="28" fill="#0b0f14"/>
+          <rect width="128" height="128" rx="28" fill="none" stroke="#1e2a34" stroke-width="1"/>
+          <!-- illicium: a single filament curling up from lower right -->
+          <path d="M 96 104 C 96 74, 92 60, 74 50 C 60 42, 52 44, 50 52 C 48 60, 54 64, 60 61 C 65 58.5, 65 52, 60 50"
+                fill="none" stroke="#1A5F7A" stroke-width="5" stroke-linecap="round"/>
+          <!-- esca -->
+          <circle cx="60" cy="49" r="9" fill="#4FB3D9"/>
+          <circle cx="60" cy="49" r="9" fill="none" stroke="#BFE7F5" stroke-width="1.5" opacity="0.9"/>
+          <circle cx="60" cy="49" r="16" fill="none" stroke="#4FB3D9" stroke-width="1.5" opacity="0.35"/>
+        </svg>
+      </div><div class="lbl">app icon</div></div>
+      <div class="cell"><div class="icon mono">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <path d="M 96 104 C 96 74, 92 60, 74 50 C 60 42, 52 44, 50 52 C 48 60, 54 64, 60 61 C 65 58.5, 65 52, 60 50"
+                fill="none" stroke="#cfdbe2" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="60" cy="49" r="10" fill="#cfdbe2"/>
+        </svg>
+      </div><div class="lbl">mono</div></div>
+      <div class="cell"><div class="icon">
+        <svg width="32" height="32" viewBox="0 0 128 128">
+          <rect width="128" height="128" rx="28" fill="#0b0f14"/>
+          <path d="M 96 104 C 96 74, 92 60, 74 50 C 60 42, 52 44, 50 52 C 48 60, 54 64, 60 61 C 65 58.5, 65 52, 60 50"
+                fill="none" stroke="#1A5F7A" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="60" cy="49" r="11" fill="#4FB3D9"/>
+        </svg>
+      </div><div class="lbl">32 px</div></div>
+    </div>
+    <div class="notes"><b>The idea:</b> the glowing dot <i>is</i> the esca — and it reads as a phone-light, a signal, a beacon. The filament is the answered line. Iconic at any size; the mono version is a dot and a squiggle, which is either elegant or too abstract depending on your taste.</div>
+    <div class="pickrow"><button class="pick" data-hermes-send="I pick logo variant 1 — The Lure. Build the final Esca icon set from it.">Pick this one</button></div>
+  </div>
+
+  <!-- ============ VARIANT 2: The Fish ============ -->
+  <div class="card">
+    <h2>2 · The Ambush</h2>
+    <div class="stance">A geometric anglerfish, jaw open, esca glowing over the void.</div>
+    <div class="stage">
+      <div class="cell"><div class="icon">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <rect width="128" height="128" rx="28" fill="#0b0f14"/>
+          <rect width="128" height="128" rx="28" fill="none" stroke="#1e2a34" stroke-width="1"/>
+          <!-- body: angular silhouette, facing left, mouth wide open (lower jaw dropped) -->
+          <path d="M 100 62
+                   C 96 44, 78 34, 58 38
+                   L 30 44
+                   L 46 60
+                   L 30 76
+                   L 58 84
+                   C 78 88, 96 78, 100 62
+                   Z"
+                fill="#12242f"/>
+          <!-- open jaw cut: a wedge of darkness in front -->
+          <path d="M 46 60 L 30 44 L 24 62 L 30 76 L 46 60 Z" fill="#0b0f14"/>
+          <!-- teeth: sawtooth running along upper and lower jaw -->
+          <path d="M 30 44 L 33 50 L 36 47 L 39 53 L 42 50 L 45 56" fill="none" stroke="#4FB3D9" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+          <path d="M 45 64 L 42 70 L 39 67 L 36 73 L 33 70 L 30 76" fill="none" stroke="#4FB3D9" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+          <!-- eye -->
+          <circle cx="66" cy="54" r="3.5" fill="#4FB3D9"/>
+          <!-- illicium arcing forward and down, dangling the esca into the open mouth -->
+          <path d="M 72 40 C 60 24, 44 32, 34 50" fill="none" stroke="#1A5F7A" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- esca, glowing right where the prey would swim in -->
+          <circle cx="34" cy="52" r="6" fill="#4FB3D9"/>
+          <circle cx="34" cy="52" r="11" fill="none" stroke="#4FB3D9" stroke-width="1.5" opacity="0.35"/>
+          <!-- tail fin, fused into the body at x=96 -->
+          <path d="M 96 62 L 114 48 L 108 62 L 114 76 Z" fill="#12242f"/>
+        </svg>
+      </div><div class="lbl">app icon</div></div>
+      <div class="cell"><div class="icon mono">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <path d="M 100 62 C 96 44, 78 34, 58 38 L 30 44 L 46 60 L 30 76 L 58 84 C 78 88, 96 78, 100 62 Z" fill="none" stroke="#cfdbe2" stroke-width="4"/>
+          <path d="M 46 60 L 30 44 L 24 62 L 30 76 L 46 60 Z" fill="#11181f"/>
+          <path d="M 74 42 C 82 28, 66 20, 54 30" fill="none" stroke="#cfdbe2" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="54" cy="30" r="7" fill="#cfdbe2"/>
+          <circle cx="66" cy="54" r="4" fill="#cfdbe2"/>
+          <path d="M 30 44 L 33 50 L 36 47 L 39 53 L 42 50 L 45 56" fill="none" stroke="#cfdbe2" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M 45 64 L 42 70 L 39 67 L 36 73 L 33 70 L 30 76" fill="none" stroke="#cfdbe2" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div><div class="lbl">mono</div></div>
+      <div class="cell"><div class="icon">
+        <svg width="32" height="32" viewBox="0 0 128 128">
+          <rect width="128" height="128" rx="28" fill="#0b0f14"/>
+          <path d="M 100 62 C 96 44, 78 34, 58 38 L 30 44 L 46 60 L 30 76 L 58 84 C 78 88, 96 78, 100 62 Z" fill="#12242f"/>
+          <path d="M 74 42 C 82 28, 66 20, 54 30" fill="none" stroke="#1A5F7A" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="54" cy="30" r="8" fill="#4FB3D9"/>
+        </svg>
+      </div><div class="lbl">32 px</div></div>
+    </div>
+    <div class="notes"><b>The idea:</b> the whole story in one mark — lure glowing, jaws open, prey heading straight for the dark. Reads as a predator instantly. Costs detail: the teeth and jaw dissolve at 32&nbsp;px, so the small icon leans on the silhouette. Strongest as a <i>story</i>, weakest as a <i>glyph</i>.</div>
+    <div class="pickrow"><button class="pick" data-hermes-send="I pick logo variant 2 — The Ambush. Build the final Esca icon set from it.">Pick this one</button></div>
+  </div>
+
+  <!-- ============ VARIANT 3: The Wordmark ============ -->
+  <div class="card">
+    <h2>3 · The Wordmark</h2>
+    <div class="stance">Lowercase “esca”, where the e’s terminal becomes the lure.</div>
+    <div class="stage">
+      <div class="cell"><div class="icon">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <rect width="128" height="128" rx="28" fill="#0b0f14"/>
+          <rect width="128" height="128" rx="28" fill="none" stroke="#1e2a34" stroke-width="1"/>
+          <!-- a lowercase 'e' drawn as a bold ring with a crossbar -->
+          <circle cx="58" cy="66" r="26" fill="none" stroke="#7fc4dd" stroke-width="9" pathLength="100" stroke-dasharray="86 14" stroke-dashoffset="81"/>
+          <path d="M 36 66 L 78 66" stroke="#7fc4dd" stroke-width="9" stroke-linecap="round"/>
+          <!-- the e’s open terminal curls up into an illicium -->
+          <path d="M 78 74 C 84 84, 92 84, 96 74 C 100 64, 96 56, 88 56 C 82 56, 78 61, 80 66"
+                fill="none" stroke="#1A5F7A" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="88" cy="56" r="7" fill="#4FB3D9"/>
+          <circle cx="88" cy="56" r="13" fill="none" stroke="#4FB3D9" stroke-width="1.5" opacity="0.3"/>
+        </svg>
+      </div><div class="lbl">app icon</div></div>
+      <div class="cell"><div class="icon mono">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <circle cx="58" cy="66" r="26" fill="none" stroke="#cfdbe2" stroke-width="10"/>
+          <path d="M 36 66 L 78 66" stroke="#cfdbe2" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 78 74 C 84 84, 92 84, 96 74 C 100 64, 96 56, 88 56" fill="none" stroke="#cfdbe2" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="88" cy="56" r="8" fill="#cfdbe2"/>
+        </svg>
+      </div><div class="lbl">mono</div></div>
+      <div class="cell"><div class="icon">
+        <svg width="32" height="32" viewBox="0 0 128 128">
+          <rect width="128" height="128" rx="28" fill="#0b0f14"/>
+          <circle cx="58" cy="66" r="26" fill="none" stroke="#7fc4dd" stroke-width="11"/>
+          <path d="M 36 66 L 78 66" stroke="#7fc4dd" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="88" cy="56" r="10" fill="#4FB3D9"/>
+        </svg>
+      </div><div class="lbl">32 px</div></div>
+    </div>
+    <div class="notes"><b>The idea:</b> the letter <i>is</i> the fish’s lure — the “e” terminates in a filament with a glowing bulb, spelling the name and telling the story in one mark. Doubles as a splash-screen wordmark. The risk: some people will read it as a lowercase “e” with a decoration, not a lure — until you tell them.</div>
+    <div class="pickrow"><button class="pick" data-hermes-send="I pick logo variant 3 — The Wordmark. Build the final Esca icon set from it.">Pick this one</button></div>
+  </div>
+
+</div>
+
+<footer style="margin-top:34px; color:#54626d; font-size:13px;">
+  Palette: Zima blue #1A5F7A (filament, structure) · lure glow #4FB3D9 · highlight #BFE7F5 · abyss #0b0f14.
+</footer>
+</body>
+</html>

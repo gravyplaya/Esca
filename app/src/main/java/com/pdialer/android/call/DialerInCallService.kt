@@ -306,7 +306,8 @@ class DialerInCallService : InCallService(), CallActions {
         runCatching {
             startActivity(
                 Intent(this, InCallActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                    // Reorder: the dialer pages may sit on top of an older call screen.
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
             )
         }
     }

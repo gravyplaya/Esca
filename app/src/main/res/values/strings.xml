@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PDialer</string>
+    <string name="app_name">Esca</string>
 
     <!-- Bottom navigation -->
     <string name="nav_contacts">Contacts</string>
@@ -8,7 +8,7 @@
     <string name="nav_settings">Settings</string>
 
     <!-- A crash report kept on the phone after the app closes unexpectedly -->
-    <string name="crash_title">PDialer closed unexpectedly last time</string>
+    <string name="crash_title">Esca closed unexpectedly last time</string>
     <string name="crash_copy">Copy report</string>
 
     <!-- Call history -->
@@ -107,7 +107,7 @@
     <string name="setup_granted">Granted</string>
     <string name="setup_not_granted">Not set</string>
     <string name="setup_set">Set</string>
-    <string name="setup_refused_help">If Android refuses and says the app needs special permissions: open Android Settings, Apps, PDialer, tap the three-dot menu and choose Allow restricted settings. Then come back and try again.</string>
+    <string name="setup_refused_help">If Android refuses and says the app needs special permissions: open Android Settings, Apps, Esca, tap the three-dot menu and choose Allow restricted settings. Then come back and try again.</string>
     <string name="perm_title">Permissions</string>
 
     <!-- Settings page tabs -->
@@ -147,10 +147,10 @@
     <string name="record_failed">Could not start recording</string>
     <string name="record_need_mic">Recording needs the microphone permission</string>
     <string name="record_consent_title">Record this call?</string>
-    <string name="record_consent_text">Tell the other person that you are recording. In many places, recording a call without everyone\'s agreement is against the law.\n\nRecordings are saved on this phone only, under Recordings / PDialer in the Files app.</string>
+    <string name="record_consent_text">Tell the other person that you are recording. In many places, recording a call without everyone\'s agreement is against the law.\n\nRecordings are saved on this phone only, under Recordings / Esca in the Files app.</string>
     <string name="record_consent_ok">Start recording</string>
     <string name="about_title">About</string>
-    <string name="about_text"><![CDATA[<b>Offline by design.</b> PDialer has no Internet permission. Rules run on the phone and call data never leaves it.<br/><br/><b>STIR/SHAKEN</b> is the carrier standard for proving a caller number is genuine. Your carrier attaches a verdict to each call (Verified, Not verified, or Failed) and PDialer shows it and lets your rules act on it. PDialer does not perform the verification itself.<br/><br/><b>Answer and hang up</b> connects the call for a fraction of a second and drops it, so carrier voicemail never picks up.]]></string>
+    <string name="about_text"><![CDATA[<b>Offline by design.</b> Esca has no Internet permission. Rules run on the phone and call data never leaves it.<br/><br/><b>STIR/SHAKEN</b> is the carrier standard for proving a caller number is genuine. Your carrier attaches a verdict to each call (Verified, Not verified, or Failed) and Esca shows it and lets your rules act on it. Esca does not perform the verification itself.<br/><br/><b>Answer and hang up</b> connects the call for a fraction of a second and drops it, so carrier voicemail never picks up.]]></string>
     <string name="about_version">Version %1$s</string>
 
     <!-- In-call screen -->

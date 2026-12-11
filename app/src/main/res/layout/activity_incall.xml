@@ -116,6 +116,7 @@
             android:layout_height="56dp"
             android:layout_weight="1"
             android:text="@string/incall_decline"
+            app:iconGravity="textStart"
             app:icon="@drawable/ic_call_end" />
 
         <com.google.android.material.button.MaterialButton
@@ -125,6 +126,7 @@
             android:layout_height="56dp"
             android:layout_weight="1"
             android:text="@string/incall_answer"
+            app:iconGravity="textStart"
             app:icon="@drawable/ic_call" />
     </LinearLayout>
 
@@ -231,5 +233,6 @@
         android:layout_marginBottom="24dp"
         android:text="@string/incall_hangup"
         android:visibility="gone"
+            app:iconGravity="textStart"
         app:icon="@drawable/ic_call_end" />
 </LinearLayout>

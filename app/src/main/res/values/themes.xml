@@ -152,7 +152,7 @@
     </style>
 
     <style name="Widget.PDialer.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
-        <item name="backgroundTint">@color/switch_track</item>
+        <item name="trackTint">@color/switch_track</item>
         <item name="thumbTint">@color/switch_thumb</item>
         <item name="thumbIconTint">@color/switch_thumb_icon</item>
         <item name="trackDecorationTint">@android:color/transparent</item>

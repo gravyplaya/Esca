@@ -59,7 +59,8 @@ class MainActivity : AppCompatActivity(), CallController.Listener {
         ViewCompat.setOnApplyWindowInsetsListener(b.root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             v.updatePadding(left = bars.left, top = bars.top, right = bars.right, bottom = bars.bottom)
-            insets
+            // The root has made room already; the bottom bar must not add the same inset again.
+            insets.inset(bars.left, bars.top, bars.right, bars.bottom)
         }
 
         b.bottomNav.setOnItemSelectedListener { item ->
@@ -107,7 +108,8 @@ class MainActivity : AppCompatActivity(), CallController.Listener {
     private fun openInCall() {
         startActivity(
             Intent(this, com.pdialer.android.incall.InCallActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                // Reorder: the call screen may already exist underneath this page.
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
         )
     }
 

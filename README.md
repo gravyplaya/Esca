@@ -1,4 +1,7 @@
-# PDialer
+# Esca
+
+> The anglerfish dangles a glowing lure — the esca — and the prey that touches it is gone
+> in milliseconds. Esca dialer answers the spam call, then drops it.
 
 A replacement phone dialer for Android, built to replace the Pixel dialer's weak spam
 handling. Spam calls are **answered and hung up** instead of being sent to voicemail, with
@@ -13,9 +16,9 @@ There are two different ways to stop an unwanted call, and they behave different
 | Method | What the caller experiences | Voicemail |
 | --- | --- | --- |
 | Decline (what the Pixel dialer does) | Rings until declined, then the carrier may route the call to voicemail | Can still get through |
-| **Answer and hang up (PDialer default)** | The line connects for a fraction of a second, then goes dead | Never engages, because the call was answered |
+| **Answer and hang up (Esca's default)** | The line connects for a fraction of a second, then goes dead | Never engages, because the call was answered |
 
-When a call matches a block rule, PDialer answers it with the microphone muted and
+When a call matches a block rule, Esca answers it with the microphone muted and
 disconnects the moment the line is connected. The call never rings and never reaches
 voicemail. The trade-off: the caller learns the number is live, and the call appears in
 Recents as an answered call of zero duration.
@@ -28,18 +31,18 @@ The app needs two Android roles to do this:
 
 ## Install
 
-1. Copy `PDialer-1.6.0.apk` to the phone (USB, Drive, or a file transfer app).
+1. Copy `Esca-2.0.0.apk` to the phone (USB, Drive, or a file transfer app).
 2. Open the APK and allow the install when Android asks.
-3. Open PDialer. Accept the permission prompts.
+3. Open Esca. Accept the permission prompts.
 4. Open **Settings** in the app and tap **Set** next to *Default phone app* and
-   *Caller ID and spam app*. Confirm both prompts. In each system dialog, select PDialer
+   *Caller ID and spam app*. Confirm both prompts. In each system dialog, select Esca
    before tapping **Set as default**.
-5. Recommended: open Android Settings, Apps, PDialer, Battery, and set it to **Unrestricted**, so
+5. Recommended: open Android Settings, Apps, Esca, Battery, and set it to **Unrestricted**, so
    the system never defers an incoming spam call.
 
-If Android refuses to make PDialer the default phone app and mentions special permissions,
+If Android refuses to make Esca the default phone app and mentions special permissions,
 the app has been side-loaded and Android is holding it back. Open Android Settings, Apps,
-PDialer, tap the three-dot menu and choose **Allow restricted settings**, then try again.
+Esca, tap the three-dot menu and choose **Allow restricted settings**, then try again.
 This block does not apply to apps installed over USB with `adb install`.
 
 To return to the Pixel dialer, change the default phone app back in Android Settings.
@@ -88,7 +91,7 @@ before relying on it. It treats the number as a caller not in your contacts.
 
 STIR/SHAKEN is the carrier standard for proving a caller number is genuine. The carrier
 attaches a verdict to each call and Android passes it to the app that holds the caller ID
-and spam role. PDialer does not perform the verification itself. It shows the verdict on the
+and spam role. Esca does not perform the verification itself. It shows the verdict on the
 in-call screen and lets the unverified-caller rule act on it.
 
 | Verdict | Meaning |
@@ -99,7 +102,7 @@ in-call screen and lets the unverified-caller rule act on it.
 
 ## Privacy
 
-PDialer requests no Internet permission. Rules run on the phone and call data never leaves it.
+Esca requests no Internet permission. Rules run on the phone and call data never leaves it.
 Blocked-call records are stored in the app's private database on the phone only.
 
 ## Contacts tab
@@ -109,7 +112,7 @@ its own at the top of the page:
 
 - **Favorites**: contacts starred in the Contacts app. Tap a name to call; a contact with more
   than one number asks which one to use.
-- **Recents**: the last 7 days of calls, from the system call log merged with PDialer's own
+- **Recents**: the last 7 days of calls, from the system call log merged with Esca's own
   blocked-call log. The All, Blocked, Missed and Contacts filters narrow this list; Contacts
   shows calls from people in the contacts. Blocked calls show the rule that caught them. Tap a
   call for one-tap actions: call back, block number, mark as spam, always allow, remove the
@@ -133,6 +136,9 @@ its own at the top of the page:
   call is active, **Merge** joins both into a three-way call, and **End** on a row hangs up only
   that call. Whether the calls join is up to the carrier; if the network does not join them,
   the screen says so.
+- **Look:** the whole app uses the Zima Flow theme: a deep teal gradient, glass panels and a
+  single cyan accent. It is a dark theme at all times and does not follow the phone's wallpaper
+  colours.
 - **Incoming calls as popups:** under Settings, Settings, Calls, turn on **Incoming calls as
   popups**. A call then arrives as a banner at the top of the screen with Answer and Decline
   instead of taking the screen over. The phone still rings. Tapping the banner opens the call
@@ -141,7 +147,7 @@ its own at the top of the page:
   recording and the button becomes **Stop**. Tap it again, or hang up, to save the recording. The
   first time, the phone asks for the microphone and shows a reminder to tell the other person.
   Recordings are listed under Settings, Settings, Call recordings, where they can be played and
-  deleted, and saved in Recordings / PDialer in the Files app.
+  deleted, and saved in Recordings / Esca in the Files app.
 - **Back to the call:** while a call is going, a bar at the top of the Contacts, Keypad and
   Settings pages reads "On call with" and has **Return to call**. The phone's Back button also
   returns to the call instead of leaving the app.
